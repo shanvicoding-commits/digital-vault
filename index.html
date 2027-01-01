@@ -65,6 +65,14 @@ button{color:#080c17;box-shadow:0 0 28px rgba(110,130,240,.45)}
 .dot{position:fixed;z-index:-1;width:4px;height:4px;border-radius:50%;animation:float 6s ease-in-out infinite alternate}
 @keyframes float{to{transform:translateY(-22px);opacity:.25}}
 @media(prefers-reduced-motion:reduce){.dot{animation:none}}
+select{font:inherit;border-radius:999px;padding:13px 18px;background:var(--panel);border:1px solid var(--line);color:var(--text)}
+#app form{max-width:680px;display:grid;gap:14px;margin:0 auto}
+.field{display:grid;gap:10px}.field input,.field select{width:100%}
+.list{margin-top:24px!important}
+.row>div:first-child{min-width:0;overflow-wrap:anywhere}
+.acts{display:flex;gap:8px}
+button.quiet{background:none;box-shadow:none;border:1px solid var(--line);color:var(--text);padding:8px 14px}
+#app .top,#app>.sheet{max-width:680px;margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body>
@@ -80,7 +88,7 @@ button{color:#080c17;box-shadow:0 0 28px rgba(110,130,240,.45)}
         <input id="name" required pattern=".*\S.*" autocomplete="off">
         <button type="submit">Open demo</button>
       </form>
-      <p class="small">This is a demo. There is no real login and nothing is saved.</p>
+      <p class="small">This is a demo. There is no real login. Items stay in this browser, unencrypted, so use made-up data.</p>
     </div>
     <div class="sheet">
       <h2>Sample family sheet</h2>
@@ -107,10 +115,18 @@ button{color:#080c17;box-shadow:0 0 28px rgba(110,130,240,.45)}
 
 <main id="app" class="wrap" hidden>
   <div class="top"><h1 id="welcome"></h1><button id="signout" type="button">Sign out</button></div>
-  <div class="sheet">
-    <h2>Your items</h2>
-    <p class="small">No items yet. Adding items is the next step of this project.</p>
-  </div>
+  <form id="item" class="sheet editor">
+    <h2 id="formTitle">Add an item</h2>
+    <div class="field"><label for="type">Type</label>
+      <select id="type"><option>Bank account</option><option>Insurance</option><option>Investment</option><option>Property</option><option>Loan</option><option>Other</option></select></div>
+    <div class="field"><label for="place">Bank, insurer or lender (or property name)</label><input id="place" required pattern=".*\S.*"></div>
+    <div class="field"><label for="where">Where is the original paper?</label><input id="where"></div>
+    <div class="field"><label for="contact">Whom should your family call?</label><input id="contact"></div>
+    <button type="submit" id="save">Add item</button>
+    <button type="button" id="cancel" class="quiet" hidden>Cancel</button>
+    <p class="small" id="status" role="status"></p>
+  </form>
+  <div class="sheet list"><h2 id="count"></h2><div id="items"></div></div>
 </main>
 
 <footer><div class="wrap">A nominee is not always the legal owner. Legacy Vault does not give legal advice.</div></footer>
@@ -129,9 +145,77 @@ function show(signedIn) {
   document.querySelectorAll('.pub').forEach((a) => a.hidden = signedIn);
   window.scrollTo(0, 0);
 }
+let items = [];
+let key = '';
+let editing = -1;
+const fields = ['type', 'place', 'where', 'contact'];
+
+function store() {
+  try { localStorage.setItem(key, JSON.stringify(items)); $('status').textContent = 'Saved in this browser.'; }
+  catch { $('status').textContent = 'Could not save. Items will be lost when you close this page.'; }
+}
+function load() {
+  try { items = JSON.parse(localStorage.getItem(key)) || []; }
+  catch { items = []; }
+}
+function resetEditor() {
+  editing = -1;
+  $('item').reset();
+  $('formTitle').textContent = 'Add an item';
+  $('save').textContent = 'Add item';
+  $('cancel').hidden = true;
+}
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+function render() {
+  $('count').textContent = 'Your items (' + items.length + ')';
+  $('items').replaceChildren();
+  if (!items.length) $('items').append(el('p', 'No items yet. Add your first one above.', 'small'));
+  items.forEach((item, i) => {
+    const row = el('div', '', 'row');
+    const info = el('div');
+    info.append(el('strong', item.type + ': ' + item.place),
+      el('p', 'Paper: ' + (item.where || 'not noted')),
+      el('p', 'Call: ' + (item.contact || 'not noted')));
+    const acts = el('div', '', 'acts');
+    const edit = el('button', 'Edit', 'quiet');
+    edit.onclick = () => {
+      editing = i;
+      fields.forEach((f) => $(f).value = item[f]);
+      $('formTitle').textContent = 'Edit item';
+      $('save').textContent = 'Save changes';
+      $('cancel').hidden = false;
+      $('place').focus();
+    };
+    const del = el('button', 'Delete', 'quiet');
+    del.onclick = () => {
+      if (!confirm('Delete ' + item.place + '?')) return;
+      items.splice(i, 1);
+      resetEditor(); store(); render();
+    };
+    acts.append(edit, del);
+    row.append(info, acts);
+    $('items').append(row);
+  });
+}
+$('item').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const item = {};
+  fields.forEach((f) => item[f] = $(f).value.trim());
+  if (editing < 0) items.push(item); else items[editing] = item;
+  resetEditor(); store(); render();
+});
+$('cancel').addEventListener('click', resetEditor);
+
 $('form').addEventListener('submit', (e) => {
   e.preventDefault();
   $('welcome').textContent = 'Welcome, ' + $('name').value.trim();
+  key = 'legacyVault:' + $('name').value.trim().toLowerCase();
+  load(); resetEditor(); $('status').textContent = ''; render();
   show(true);
 });
 $('signout').addEventListener('click', () => { $('form').reset(); show(false); });
