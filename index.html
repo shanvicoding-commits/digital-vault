@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Legacy Vault</title>
+  <style>
+    :root { --bg:#070a14; --panel:rgba(255,255,255,.04); --line:rgba(120,190,230,.18); --cyan:#54b6dc; --violet:#8b5cf6; --text:#f8fafc; --muted:#9ca3af; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin:0; min-height:100vh; padding:20px; color:var(--text); font-family:Inter, system-ui, sans-serif;
+      background: radial-gradient(circle at 0% 10%, rgba(47,110,150,.35), transparent 38%),
+        radial-gradient(circle at 100% 85%, rgba(88,50,140,.22), transparent 40%),
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px) 0 0/48px 48px,
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px) 0 0/48px 48px, var(--bg); }
+    nav { max-width:900px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px;
+      padding:14px 22px; border:1px solid var(--line); border-radius:999px; background:var(--panel); }
+    nav b { letter-spacing:.12em; }
+    nav span { font-size:12px; color:var(--cyan); border:1px solid var(--line); border-radius:999px; padding:6px 12px; }
+    main { max-width:640px; margin:40px auto; text-align:center; }
+    .tag { display:inline-block; font-size:12px; letter-spacing:.3em; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:9px 18px; }
+    h1 { font-size:clamp(48px,11vw,96px); line-height:1.05; margin:28px 0 18px; letter-spacing:-.02em; }
+    h1 span { display:block; }
+    h1 span:nth-child(1) { font-weight:200; color:#c7cbd1; }
+    h1 span:nth-child(2) { font-weight:800; color:#dfe2e8; }
+    h1 span:nth-child(3) { font-weight:900; display:table; margin:0 auto; border-bottom:12px solid #2d5f7c; line-height:.95; }
+    h2 { font-size:32px; }
+    p { color:var(--muted); line-height:1.6; }
+    form { max-width:360px; margin:28px auto 12px; }
+    label { display:block; margin-bottom:8px; font-size:12px; letter-spacing:.2em; color:var(--cyan); }
+    input, button { width:100%; font:inherit; border-radius:999px; padding:14px 20px; }
+    input { background:var(--panel); border:1px solid var(--line); color:var(--text); text-align:center; margin-bottom:12px; }
+    input:focus-visible, button:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+    button { border:0; cursor:pointer; color:#fff; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+      background:linear-gradient(90deg,var(--violet),var(--cyan)); box-shadow:0 0 28px rgba(110,130,240,.35); }
+    button:hover { filter:brightness(1.12); }
+    #signout { max-width:240px; }
+    .note { font-size:13px; }
+    .dot { z-index:-1; position:fixed; width:4px; height:4px; border-radius:50%; pointer-events:none; animation:float 6s ease-in-out infinite alternate; }
+    @keyframes float { to { transform:translateY(-22px); opacity:.25; } }
+    @media (prefers-reduced-motion: reduce) { .dot { animation:none; } }
+  </style>
+</head>
+<body>
+  <nav><b>LEGACY VAULT</b><span>Demo</span></nav>
+  <main>
+    <section id="signin">
+      <div class="tag">DIGITAL LEGACY VAULT</div>
+      <h1><span>RECORD.</span><span>PROTECT.</span><span>PASS ON.</span></h1>
+      <p>One place to list what you own, so your family knows where to look.</p>
+      <form id="form">
+        <label for="name">Your name</label>
+        <input id="name" required pattern=".*\S.*" autocomplete="off">
+        <button type="submit">Continue</button>
+      </form>
+      <p class="note">Demo only. This is not a real login. Use made-up data.</p>
+    </section>
+
+    <section id="home" hidden>
+      <h2 id="welcome"></h2>
+      <p>Your list of assets will appear here in the next step.</p>
+      <button id="signout" type="button">Sign out</button>
+    </section>
+  </main>
+
+  <script>
+    for (let i = 0; i < 24; i++) {
+      const dot = document.createElement('i');
+      dot.className = 'dot';
+      dot.style.cssText = `left:${Math.random() * 100}vw;top:${Math.random() * 100}vh;animation-delay:-${Math.random() * 6}s;background:${i % 3 ? '#54b6dc' : '#d946ef'}`;
+      document.body.appendChild(dot);
+    }
+
+    const form = document.getElementById('form');
+    const signin = document.getElementById('signin');
+    const home = document.getElementById('home');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      document.getElementById('welcome').textContent = 'Welcome, ' + name;
+      signin.hidden = true;
+      home.hidden = false;
+    });
+
+    document.getElementById('signout').addEventListener('click', () => {
+      form.reset();
+      home.hidden = true;
+      signin.hidden = false;
+    });
+  </script>
+</body>
+</html>
