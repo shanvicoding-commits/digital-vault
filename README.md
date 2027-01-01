@@ -19,17 +19,24 @@ After a death, families often don't know what accounts, policies, property or lo
 ## Coming next
 
 - [x] List of assets and liabilities: type, institution, where the original paper is, whom to call
-- [ ] Nominees: name, relationship and the items that concern them
-- [ ] Gap check: flags items with no nominee
+- [x] Nominees: name, relationship and the items that concern them
+- [x] Gap check: flags items with no nominee
 - [ ] Family sheet: a PDF the user gives to their family
 
 ## Run it
 
-Download `index.html` and open it in a web browser. There is nothing to install.
+Download all the files into one folder, then open `index.html` in a web browser. There is nothing to install.
 
 ## Built with
 
-HTML, CSS and JavaScript in a single file.
+HTML, CSS and JavaScript, with no libraries to install.
+
+| File | What it holds |
+| --- | --- |
+| `index.html` | Page content |
+| `style.css` | Colours and layout |
+| `app.js` | Sign-in demo, item list, nominees and saving |
+| `PLAN.md` | What gets built next |
 
 ## Privacy
 
