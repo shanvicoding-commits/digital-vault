@@ -1,35 +1,39 @@
 # Digital Legacy Vault
 
-> Status: idea and planning stage. No code yet.
+A simple family record of what you own and owe, so your family knows where to look.
+
+> Status: early demo. The website's front page works; the main features are still being built.
 
 ## The problem
 
 After a death, families often don't know what accounts, policies, property or loans exist, or whom to contact.
 
-## The idea
+## What works now
 
-A simple app where a person keeps a list of what they own and owe, and hands their family a clear summary.
+- Landing page with a dark cyber theme that adapts to phones
+- Sample family sheet with made-up entries
+- "How it works" and privacy sections
+- Demo entry by name (not a real login, nothing is saved)
 
-## First version
+## Coming next
 
-- Sign in
-- List of assets and liabilities: type, institution, where the original paper is, whom to call
-- Nominees: name, relationship and the items that concern them
-- Gap check: flags items with no nominee
-- "Family sheet": a PDF the user gives to their family
+- [ ] List of assets and liabilities: type, institution, where the original paper is, whom to call
+- [ ] Nominees: name, relationship and the items that concern them
+- [ ] Gap check: flags items with no nominee
+- [ ] Family sheet: a PDF the user gives to their family
 
-## Not in the first version
+## Run it
 
-- Aadhaar or PAN numbers, passwords or document scans
-- Automatic release after death
-- Legal advice or will drafting
+Download `index.html` and open it in a web browser. There is nothing to install.
 
-## Later ideas
+## Built with
 
-- Renewal reminders
-- Document uploads with encryption
-- Verified release to nominees
+HTML, CSS and JavaScript in a single file.
+
+## Privacy
+
+Use made-up data. Do not enter Aadhaar or PAN numbers, passwords or document scans.
 
 ## Note
 
-A nominee is not always the legal owner of an asset. This project does not decide inheritance.
+A nominee is not always the legal owner of an asset. This project does not give legal advice.
