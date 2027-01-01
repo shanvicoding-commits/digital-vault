@@ -13,11 +13,12 @@ After a death, families often don't know what accounts, policies, property or lo
 - Landing page with a dark cyber theme that adapts to phones
 - Sample family sheet with made-up entries
 - "How it works" and privacy sections
-- Demo entry by name (not a real login, nothing is saved)
+- Demo entry by name (not a real login)
+- Add, edit and delete assets and loans, saved in your browser without encryption
 
 ## Coming next
 
-- [ ] List of assets and liabilities: type, institution, where the original paper is, whom to call
+- [x] List of assets and liabilities: type, institution, where the original paper is, whom to call
 - [ ] Nominees: name, relationship and the items that concern them
 - [ ] Gap check: flags items with no nominee
 - [ ] Family sheet: a PDF the user gives to their family
