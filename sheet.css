@@ -1,0 +1,13 @@
+/* Family sheet: hidden on screen, the only thing printed after sign-in. */
+#printSheet { display: none; }
+
+@media print {
+  body.printing { background: #fff !important; color: #000 !important; }
+  body.printing > * { display: none !important; }
+  body.printing > #printSheet { display: block !important; }
+  #printSheet h1 { font-size: 24pt; }
+  #printSheet h2 { font-size: 13pt; margin-bottom: 4pt; }
+  #printSheet p { color: #000; }
+  #printSheet .entry { border-top: 1px solid #999; padding: 10pt 0; break-inside: avoid; overflow-wrap: anywhere; }
+  #printSheet .footnote { border-top: 1px solid #999; padding-top: 10pt; font-size: 9pt; }
+}
