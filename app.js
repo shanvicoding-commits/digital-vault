@@ -47,7 +47,7 @@ function render() {
     const info = el('div');
     info.append(el('strong', item.type + ': ' + item.place),
       el('p', 'Paper: ' + (item.where || 'not noted')),
-      el('p', 'Call: ' + (item.contact || 'not noted')));
+      el('p', 'Contact person: ' + (item.contact || 'not noted')));
     if (item.type !== 'Loan') {
       const who = item.nominee && item.nominee + (item.relation ? ' (' + item.relation + ')' : '');
       info.append(el('span', who ? 'Nominee: ' + who : 'No nominee noted', who ? 'ok' : 'gap'));
