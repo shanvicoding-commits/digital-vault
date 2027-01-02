@@ -6,7 +6,7 @@
 - [x] Add, edit and delete assets and loans
 - [x] Nominees and missing-nominee warning
 - [x] Save entries in the browser
-- [ ] Family sheet as a PDF
+- [x] Family sheet as a PDF
 
 ## Stage 2: only if real people will use it
 
