@@ -6,6 +6,7 @@
 <title>Legacy Vault: a family record of what you own</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sheet.css">
 </head>
 <body>
 <header><nav class="wrap"><span class="brand">Legacy Vault</span><a class="pub" href="#how">How it works</a><a class="pub" href="#privacy">Privacy</a></nav></header>
@@ -18,9 +19,15 @@
       <form id="form">
         <label for="name">Your name</label>
         <input id="name" required pattern=".*\S.*" autocomplete="off">
-        <button type="submit">Open demo</button>
+        <label for="mobile">Mobile number</label>
+        <input id="mobile" type="tel" inputmode="numeric" required pattern="[0-9]{10}" maxlength="10" title="Enter 10 digits" placeholder="10 digits" autocomplete="off">
+        <label for="otp" class="otpStep" hidden>6-digit OTP</label>
+        <input id="otp" class="otpStep" inputmode="numeric" required pattern="[0-9]{6}" maxlength="6" title="Enter 6 digits" autocomplete="off" hidden disabled>
+        <button type="submit" id="go">Send OTP</button>
+        <button type="button" id="change" class="quiet otpStep" hidden>Change number</button>
+        <p class="small" id="otpNote" role="status"></p>
       </form>
-      <p class="small">This is a demo. There is no real login. Items stay in this browser, unencrypted, so use made-up data.</p>
+      <p class="small">This is a demo. There is no real login or SMS: any 10-digit number and any 6-digit OTP work. Items stay in this browser, unencrypted, so use made-up data.</p>
     </div>
     <div class="sheet">
       <h2>Sample family sheet</h2>
@@ -60,11 +67,14 @@
     <button type="button" id="cancel" class="quiet" hidden>Cancel</button>
     <p class="small" id="status" role="status"></p>
   </form>
-  <div class="sheet list"><h2 id="count"></h2><div id="items"></div></div>
+  <div class="sheet list"><h2 id="count"></h2><div id="items"></div>
+    <button type="button" id="download">Download family sheet</button>
+    <p class="small" id="sheetNote" role="status"></p></div>
 </main>
 
 <footer><div class="wrap">A nominee is not always the legal owner. Legacy Vault does not give legal advice.</div></footer>
 
 <script src="app.js"></script>
+<script src="sheet.js"></script>
 </body>
 </html>
